@@ -1,0 +1,45 @@
+=== HOME LAB SERVICES ===
+
+1. Main Dashboard
+   Service: Nginx
+   URL: http://<local-host-ip>
+   Port: 80
+
+2. Home Lab API
+   Service: Flask
+   URL: http://<local-host-ip>/api/monitor
+   Internal port: 5000
+   Access: Through Nginx reverse proxy
+
+3. Uptime Kuma
+   URL: http://<local-host-ip>:3001
+   Port: 3001
+   Container: uptime-kuma
+
+4. Gotify
+   URL: http://<local-host-ip>:8082
+   Port: 8082
+   Container: gotify
+
+5. Portainer
+   URL: https://<local-host-ip>:9443
+   Port: 9443
+   Container: portainer
+
+6. Docker Nginx Test
+   URL: http://<local-host-ip>:8081
+   Port: 8081
+   Container: compose-nginx
+
+7. Docker Backend
+   Internal port: 8080
+   Container: compose-backend
+
+Docker restart policy:
+   unless-stopped
+
+Persistent application volumes:
+   gotify_gotify-data
+   uptime-kuma_uptime-kuma-data
+   portainer_portainer_data
+

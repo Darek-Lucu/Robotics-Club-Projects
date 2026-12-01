@@ -1,0 +1,62 @@
+
+flowchart TB
+    CLIENT["PC / Browser"]
+    ROUTER["Home Router<br/><local-router-ip>"]
+
+    CLIENT <--> ROUTER
+    ROUTER <-->|Ethernet 1 Gbps| PI
+
+    subgraph PI["Banana Pi M64 — Banana-Pi-host"]
+        OS["Armbian Minimal<br/>Debian 13 / ARM64"]
+        
+        subgraph HOST["Host Services"]
+            NGINX["Nginx<br/>Port 80"]
+            FLASK["Flask API<br/>127.0.0.1:5000"]
+            NGINX --> FLASK
+        end
+
+        subgraph DOCKER["Docker Engine"]
+            subgraph NET1["nginx_default"]
+                WEB["compose-nginx<br/>Port 8081"]
+                BACKEND["compose-backend<br/>Internal port 8080"]
+                WEB --- BACKEND
+            end
+
+            subgraph NET2["uptime-kuma_default"]
+                KUMA["Uptime Kuma<br/>Port 3001"]
+            end
+
+            subgraph NET3["gotify_default"]
+                GOTIFY["Gotify<br/>Port 8082"]
+            end
+
+            subgraph NET4["portainer_default"]
+                PORTAINER["Portainer<br/>Port 9443"]
+            end
+        end
+
+        OS --> HOST
+        OS --> DOCKER
+    end
+
+    KUMA -->|"HTTP notifications"| GOTIFY
+
+    subgraph STORAGE["Persistent Docker Volumes"]
+        V1["gotify_gotify-data"]
+        V2["uptime-kuma_uptime-kuma-data"]
+        V3["portainer_portainer_data"]
+    end
+
+    GOTIFY --- V1
+    KUMA --- V2
+    PORTAINER --- V3
+
+    subgraph BACKUPS["Backup Architecture"]
+        SCRIPT["Shutdown backup script"]
+        ARCHIVES["Timestamped TAR.GZ archives<br/>+ SHA256SUMS"]
+        WINDOWS["Windows PC<br/>Off-device backup"]
+        SCRIPT --> ARCHIVES --> WINDOWS
+    end
+
+    DOCKER --> SCRIPT
+

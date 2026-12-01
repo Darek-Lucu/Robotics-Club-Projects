@@ -1,0 +1,9 @@
+# Local backups and runtime state
+*.tar.gz
+*.db
+*.pem
+*.key
+*.pub
+.env
+.env.*
+Shutdown-Backups/

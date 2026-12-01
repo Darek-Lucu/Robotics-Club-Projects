@@ -1,0 +1,77 @@
+=== HOME LAB ARCHITECTURE ===
+
+HARDWARE
+Banana Pi M64
+Armbian Minimal
+Ethernet connection
+
+HOST SERVICES
+
+1. Nginx
+   Port: 80
+   Role: Main dashboard and reverse proxy
+
+2. Flask API
+   Internal port: 5000
+   Role: System monitoring API
+   Access: Through Nginx at /api/monitor
+
+DOCKER SERVICES
+
+1. Uptime Kuma
+   Port: 3001
+   Role: Service availability monitoring
+
+2. Gotify
+   Port: 8082
+   Role: Push notifications
+
+3. Portainer
+   Port: 9443
+   Role: Docker management
+
+4. Docker Nginx
+   Port: 8081
+   Role: Test web server
+
+5. Docker Backend
+   Internal port: 8080
+   Role: Test backend service
+
+NETWORKING
+
+Host network:
+<local-host-ip> (current home IP)
+
+Docker networks:
+- nginx_default
+- gotify_default
+- uptime-kuma_default
+- portainer_default
+
+MONITORING AND NOTIFICATIONS
+
+Uptime Kuma monitors:
+- Main dashboard
+- Home Lab API
+- Docker Nginx
+- Gotify
+- Portainer
+
+Notification flow:
+Uptime Kuma -> Gotify
+
+STORAGE
+
+Persistent Docker volumes:
+- gotify_gotify-data
+- uptime-kuma_uptime-kuma-data
+- portainer_portainer_data
+
+BACKUP
+
+Application data is archived during the
+shutdown backup procedure.
+
+All Docker containers use:
+restart: unless-stopped

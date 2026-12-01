@@ -1,0 +1,53 @@
+=== HOME LAB NETWORK CONFIGURATION ===
+
+Hostname: Banana-Pi-host
+
+Network interfaces:
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+end0             UP             <local-host-ip>/24 metric 100 <redacted-ipv6> <redacted-ipv6> fe80::ba:dbff:fea3:d3d0/64 
+wlan0            DOWN           
+br-0ea5ba3bfb55  UP             <docker-network> fe80::38f0:f5ff:fe34:fda3/64 
+docker0          DOWN           <docker-network> fe80::c494:c9ff:fe7a:6be5/64 
+br-857aa2fa8b85  UP             <docker-network> fe80::c8a3:f9ff:feb6:e46b/64 
+br-b2736ecb6550  UP             <docker-network> fe80::9061:a4ff:fed8:5d68/64 
+br-fcf378f1f804  UP             <docker-network> fe80::e430:59ff:fec8:429a/64 
+vetheac51c9@if2  UP             fe80::5c7c:9aff:feda:93bc/64 
+veth853ece8@if2  UP             fe80::507c:b6ff:fe8e:8e65/64 
+veth9df1eac@if2  UP             fe80::dc4f:d1ff:fe73:8992/64 
+veth99c64fd@if2  UP             fe80::4cda:89ff:fec1:7f01/64 
+vethd229cd3@if2  UP             fe80::dcd5:feff:fe65:5eb0/64 
+
+Routing table:
+default via <local-router-ip> dev end0 proto dhcp src <local-host-ip> metric 100 
+<dns-server> via <local-router-ip> dev end0 proto dhcp src <local-host-ip> metric 100 
+<dns-server> via <local-router-ip> dev end0 proto dhcp src <local-host-ip> metric 100 
+<docker-network> dev docker0 proto kernel scope link src <docker-ip> linkdown 
+<docker-network> dev br-857aa2fa8b85 proto kernel scope link src <docker-ip> 
+<docker-network> dev br-0ea5ba3bfb55 proto kernel scope link src <docker-ip> 
+<docker-network> dev br-b2736ecb6550 proto kernel scope link src <docker-ip> 
+<docker-network> dev br-fcf378f1f804 proto kernel scope link src <docker-ip> 
+<local-lan-subnet> dev end0 proto kernel scope link src <local-host-ip> metric 100 
+<local-router-ip> dev end0 proto dhcp scope link src <local-host-ip> metric 100 
+
+DNS configuration:
+Global:
+Link 2 (end0): <dns-server> <dns-server> <redacted-ipv6> <redacted-ipv6>
+Link 3 (wlan0):
+Link 4 (br-0ea5ba3bfb55):
+Link 5 (docker0):
+Link 6 (br-857aa2fa8b85):
+Link 7 (br-b2736ecb6550):
+Link 8 (br-fcf378f1f804):
+Link 9 (vetheac51c9):
+Link 12 (veth853ece8):
+Link 13 (veth9df1eac):
+Link 17 (veth99c64fd):
+Link 19 (vethd229cd3):
+
+Network manager:
+                       State: routable (configured)
+                Online state: online
+            Hardware Address: 02:ba:db:a3:d3:d0
+                       Speed: 1Gbps
+                     Address: <local-host-ip> (DHCPv4 via <local-router-ip>)
+                     Gateway: <local-router-ip>

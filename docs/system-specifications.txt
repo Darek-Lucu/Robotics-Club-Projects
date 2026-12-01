@@ -1,0 +1,23 @@
+=== HOME LAB SYSTEM SPECIFICATIONS ===
+
+Hostname: Banana-Pi-host
+Device: BananaPi-M64
+Operating system: Armbian 26.11.0-trunk.151 trixie
+Kernel: 6.18.65-current-sunxi64
+Architecture: aarch64
+
+CPU:
+Architecture:                            aarch64
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Model name:                              Cortex-A53
+CPU(s) scaling MHz:                      88%
+
+Memory:
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       511Mi       420Mi       3.7Mi       1.0Gi       1.4Gi
+Swap:          1.9Gi          0B       1.9Gi
+
+Storage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mmcblk0p1   58G  5.4G   52G  10% /

@@ -1,0 +1,46 @@
+=== HOME LAB BACKUP AND RECOVERY ===
+
+Backup location:
+<local-backup-location>/
+
+Service backups:
+<local-backup-location>/shutdown/
+
+Services included:
+- Gotify
+- Uptime Kuma
+- Portainer
+
+Backup script:
+<local-backup-script>
+
+Systemd service:
+backup-on-shutdown.service
+
+Backup method:
+- Stop application containers
+- Archive persistent Docker volumes
+- Generate SHA256 checksums
+- Restart application containers
+
+Docker volumes:
+- gotify_gotify-data
+- uptime-kuma_uptime-kuma-data
+- portainer_portainer_data
+
+Verification:
+- sha256sum -c SHA256SUMS
+- tar -tzf archive.tar.gz
+
+Off-device backup:
+Windows PC:
+<off-device-backup-location>/
+
+Recovery testing:
+- Gotify archive extracted and SQLite database opened successfully.
+- Uptime Kuma archive extracted; MariaDB files verified present.
+- Portainer archive extracted; database and key files verified present.
+
+Note:
+Archive extraction and file checks do not constitute a complete
+live application recovery test.
